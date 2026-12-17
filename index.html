@@ -1279,7 +1279,7 @@
       <p class="rr-k">Proposal Received</p>
       <h3 id="cd-title">접수되었습니다!</h3>
       <p class="rr-sub" id="cdSub"></p>
-      <p class="rr-hint">AI 비서 마린이 확인 후 맞춤 프로필과 함께 회신드리겠습니다.</p>
+      <p class="rr-hint" id="cdHint">AI 비서 마린이 확인 후 맞춤 프로필과 함께 회신드리겠습니다.</p>
       <dl class="rr-list" id="cdList"></dl>
       <div class="rr-actions">
         <button class="btn btn-line" id="cdCopy" type="button">입력 내용 복사하기</button>
@@ -1610,7 +1610,7 @@
     var KOALA_WS = 'https://script.google.com/macros/s/AKfycbyW1cLkfV1jqoBdcN0CGmm0yiFl5ue8KywZ6DoologBFURe_sxeKG5Jw4S2vVc11RZn/exec';
 
     function rfSend(type, o){
-      if (!KOALA_WS || !window.fetch) return Promise.resolve(false);
+      if (!KOALA_WS || !isStandalone || !window.fetch) return Promise.resolve(false);
       var req;
       try {
         var body = new URLSearchParams();
@@ -1841,6 +1841,8 @@
       var cdEdit = document.getElementById('cdEdit');
       var cfSubmit = document.getElementById('cfSubmit');
       var cfAlert = document.getElementById('cfAlert');
+      var cdTitle = document.getElementById('cd-title');
+      var cdHint = document.getElementById('cdHint');
       var cfText = '';
       var CF_FIELDS = [
         ['name', '성함'],
@@ -1916,13 +1918,17 @@
         if (cfSubmit){ cfSubmit.disabled = true; cfSubmit.textContent = '보내는 중…'; }
         rfSend('collab', o).then(function(ok){
           if (cfSubmit){ cfSubmit.disabled = false; cfSubmit.textContent = '협업 제안 보내기'; }
-          if (!ok){
+          if (!ok && isStandalone){
             if (cfAlert){
               cfAlert.textContent = '지금은 자동 접수가 되지 않았습니다. 잠시 후 다시 보내시거나 mentorbranding@gmail.com으로 메일을 보내 주세요.';
               cfAlert.hidden = false;
             }
             return;
           }
+          if (cdTitle) cdTitle.textContent = ok ? '접수되었습니다!' : '제안서가 정리되었어요';
+          if (cdHint) cdHint.textContent = ok
+            ? 'AI 비서 마린이 확인 후 맞춤 프로필과 함께 회신드리겠습니다.'
+            : '지금은 자동 접수가 되지 않았습니다. [입력 내용 복사하기]로 복사해 mentorbranding@gmail.com으로 보내 주세요.';
           if (cdSub) cdSub.textContent = (o.kind || '협업 제안') + ' · ' + o.name + (o.org ? ' (' + o.org + ')' : '');
           if (cdList){
             cdList.textContent = '';
