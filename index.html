@@ -719,11 +719,191 @@
     .dock a{width:auto;padding:0 24px;height:50px;font-size:14px;border:1px solid var(--ink)}
   }
 
+  /* ── professional profile (13p) entry buttons & card ── */
+  .quick .btn-profile{
+    grid-column:1 / -1;
+    background:var(--tint);border-color:var(--line-2);color:var(--ink);font-weight:800;
+  }
+  .quick .btn-profile:hover{background:#fff;border-color:var(--ink)}
+  .btn-profile .pv-badge{
+    font:700 11px/1 var(--num);letter-spacing:.02em;
+    color:var(--navy);background:#fff;border:1px solid var(--line-2);
+    padding:4px 6px;border-radius:4px;
+  }
+  @media (max-width:369px){
+    .quick .btn-profile{font-size:12.5px;gap:5px;padding:0 8px}
+    .btn-profile .pv-badge{font-size:10px;padding:3px 4px}
+  }
+
+  .pfcard{
+    display:grid;grid-template-columns:104px minmax(0,1fr);
+    grid-template-areas:"cover info" "btn btn";
+    column-gap:16px;row-gap:12px;align-items:center;
+    margin-bottom:12px;position:relative;overflow:hidden;
+    padding:clamp(16px,3.6vw,22px);padding-left:clamp(19px,4vw,26px);
+  }
+  .pfcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+  .pfcover{
+    grid-area:cover;
+    appearance:none;border:0;padding:0;margin:0;background:none;cursor:pointer;display:block;
+    width:100%;border-radius:5px;overflow:hidden;position:relative;
+    box-shadow:0 0 0 1px rgba(15,23,42,.10),0 8px 20px rgba(15,23,42,.14);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .pfcover img{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover}
+  .pfcover::after{content:"";position:absolute;inset:0;background:rgba(15,23,42,0);transition:background .16s ease}
+  .pfcover:hover::after{background:rgba(15,23,42,.12)}
+  .pfcover:focus-visible{outline:2px solid var(--royal);outline-offset:3px}
+  .pfinfo{grid-area:info;min-width:0}
+  .pfinfo .bt{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--royal);text-transform:uppercase}
+  .pfinfo h3{margin-top:5px;font-size:clamp(16.5px,4.4vw,20px);line-height:1.35;letter-spacing:-.03em}
+  .pfinfo .st{margin-top:4px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .pfbtn{grid-area:btn;width:100%;height:46px;padding:0 14px;font-size:13.5px;margin-top:0}
+  @media (min-width:720px){
+    .pfcard{
+      grid-template-columns:176px minmax(0,1fr);
+      grid-template-areas:"cover info" "cover btn";
+      column-gap:24px;row-gap:0;padding:22px 26px 22px 30px;
+    }
+    .pfinfo h3{font-size:21px}
+    .pfinfo .st{font-size:13.5px}
+    .pfbtn{width:auto;justify-self:start;height:48px;margin-top:14px;padding:0 18px}
+  }
+
+  /* ── professional profile viewer (modal) ────────────── */
+  html.pv-lock,body.pv-lock{overflow:hidden}
+  .pv{
+    position:fixed;inset:0;z-index:120;
+    display:flex;flex-direction:column;
+    background:#0B1730;color:#fff;
+    padding-top:env(safe-area-inset-top);
+    padding-bottom:env(safe-area-inset-bottom);
+    overscroll-behavior:contain;
+  }
+  .pv[hidden]{display:none !important}
+  .pv-bar{
+    flex:none;display:flex;align-items:center;gap:10px;
+    padding:9px clamp(12px,3vw,24px);
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .pv-title{flex:1;min-width:0}
+  .pv-title .pv-k{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--gold-lite);text-transform:uppercase;line-height:1.4}
+  .pv-title h2{margin-top:2px;font-size:clamp(14.5px,3.9vw,17px);font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pv-count{flex:none;font-family:var(--num);font-size:clamp(13px,3.6vw,15px);letter-spacing:.04em;color:#CBD5E1;white-space:nowrap;padding:0 2px}
+  .pv-count b{color:#fff;font-weight:600;font-size:1.16em}
+  .pv-btn{
+    flex:none;appearance:none;width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;
+    display:grid;place-content:center;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .pv-btn:hover{background:rgba(255,255,255,.16)}
+  .pv-btn:focus-visible{outline:2px solid var(--gold-lite);outline-offset:2px}
+  .pv-btn svg{width:18px;height:18px}
+  .pv-zoom[aria-pressed="true"]{background:var(--gold-lite);border-color:var(--gold-lite);color:var(--ink)}
+
+  .pv-stage{
+    flex:1;min-height:0;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    padding:10px clamp(10px,2.4vw,20px);
+  }
+  .pv-frame{
+    width:100%;height:100%;min-width:0;min-height:0;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .pv-slide{margin:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+  .pv-slide[hidden]{display:none !important}
+  .pv-slide img{
+    width:auto;height:auto;max-width:100%;max-height:100%;
+    border-radius:6px;background:#fff;object-fit:contain;
+    box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.09);
+    -webkit-user-select:none;user-select:none;-webkit-user-drag:none;
+  }
+  .pv-nav{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+    appearance:none;width:46px;height:46px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.32);background:rgba(15,23,42,.62);color:#fff;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:grid;place-content:center;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .15s ease,opacity .15s ease;
+  }
+  .pv-nav:hover:not([disabled]){background:rgba(255,255,255,.2)}
+  .pv-nav:focus-visible{outline:2px solid var(--gold-lite);outline-offset:2px}
+  .pv-nav[disabled]{opacity:.25;cursor:default}
+  .pv-nav svg{width:20px;height:20px}
+  .pv-prev{left:clamp(8px,1.8vw,20px)}
+  .pv-next{right:clamp(8px,1.8vw,20px)}
+  /* 모바일: 화살표를 슬라이드 위에 겹치지 않고 이미지 아래 줄에 놓는다 */
+  @media (max-width:819px){
+    .pv-stage{
+      display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;
+      padding:10px clamp(10px,2.4vw,20px) 10px;
+    }
+    .pv-frame{grid-column:1 / -1;grid-row:1}
+    .pv-nav{position:static;transform:none;justify-self:center;margin-top:12px}
+    .pv-prev{grid-column:1;grid-row:2;left:auto}
+    .pv-next{grid-column:2;grid-row:2;right:auto}
+    .pv-stage.is-zoomed{display:block;padding:0}
+  }
+  @media (min-width:820px){
+    .pv-stage{padding:20px clamp(72px,7vw,96px)}
+    .pv-prev{left:clamp(14px,2.4vw,30px)}
+    .pv-next{right:clamp(14px,2.4vw,30px)}
+    .pv-nav{width:50px;height:50px}
+  }
+
+  /* 확대 모드: 슬라이드를 2배 폭으로 키워 프레임 안에서 스크롤해 본다 */
+  .pv-stage.is-zoomed{padding:0;display:block}
+  .pv-stage.is-zoomed .pv-frame{
+    display:block;overflow:auto;padding:0;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  }
+  .pv-stage.is-zoomed .pv-slide:not([hidden]){display:block;width:max-content;height:auto}
+  .pv-stage.is-zoomed .pv-slide img{
+    display:block;width:max(760px,200%);max-width:none;height:auto;max-height:none;
+    border-radius:0;box-shadow:none;
+  }
+  .pv-stage.is-zoomed .pv-nav{display:none}
+
+  .pv-foot{flex:none;border-top:1px solid rgba(255,255,255,.12);padding:8px 0}
+  .pv-thumbs{
+    display:flex;gap:6px;overflow-x:auto;
+    padding:4px clamp(10px,3vw,22px) 6px;
+    scroll-snap-type:x proximity;
+    scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent;
+    -webkit-overflow-scrolling:touch;
+  }
+  .pv-thumbs::-webkit-scrollbar{height:6px}
+  .pv-thumbs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:4px}
+  .pv-thumb{
+    flex:none;appearance:none;border:0;padding:0;margin:0;background:none;cursor:pointer;
+    width:82px;position:relative;border-radius:4px;overflow:hidden;
+    scroll-snap-align:center;
+    box-shadow:0 0 0 1px rgba(255,255,255,.2);
+    -webkit-tap-highlight-color:transparent;
+    transition:box-shadow .15s ease;
+  }
+  .pv-thumb img{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;opacity:.55;transition:opacity .15s ease}
+  .pv-thumb:hover img{opacity:.85}
+  .pv-thumb[aria-current="true"]{box-shadow:0 0 0 2px var(--gold-lite)}
+  .pv-thumb[aria-current="true"] img{opacity:1}
+  .pv-thumb:focus-visible{outline:2px solid var(--gold-lite);outline-offset:2px}
+  .pv-thumb .n{
+    position:absolute;left:3px;bottom:3px;min-width:15px;text-align:center;
+    font:600 9px/1 var(--num);background:rgba(15,23,42,.78);color:#fff;padding:2px 3px;border-radius:2px;
+  }
+  .pv-thumb[aria-current="true"] .n{background:var(--gold-lite);color:var(--ink);font-weight:700}
+  @media (min-width:820px){ .pv-thumb{width:104px} .pv-thumb .n{font-size:10px;padding:3px 4px} }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .panel.is-active{animation:none}
     .btn,.tab,.copy,.dock a{transition:none}
     .acc-panel,.acc-inner,.acc-chev,.acc-circle{transition:none}
+    .pv-btn,.pv-nav,.pv-thumb,.pv-thumb img,.pfcover::after{transition:none}
   }
 </style>
 </head>
@@ -762,6 +942,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8"/><path d="M12 8v8"/><circle cx="12" cy="12" r="9"/></svg>
           협업 제안
         </a>
+        <button class="btn btn-line btn-profile" type="button" data-profile-open>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+          전문 프로필 자세히 보기 <span class="pv-badge">(13p)</span>
+        </button>
       </div>
 
       <p class="note">
@@ -1029,6 +1213,21 @@
       <h2>저서와 활동 이력</h2>
       <p>확인된 경력만 정확하게 담았습니다.</p>
     </div>
+
+    <article class="card pfcard">
+      <button class="pfcover" type="button" data-profile-open aria-label="[고아라 작가] 전문 프로필 1페이지부터 보기">
+        <img src="img/profile-th-01.webp" alt="[고아라 작가] 전문 프로필 표지" width="320" height="180" loading="lazy" decoding="async">
+      </button>
+      <div class="pfinfo">
+        <p class="bt">Profile · 13p</p>
+        <h3>[고아라 작가] 전문 프로필</h3>
+        <p class="st">강의 이력과 현장, 피드백을 담은 13페이지 프로필을 홈페이지에서 바로 넘겨 보세요.</p>
+      </div>
+      <button class="btn btn-primary pfbtn" type="button" data-profile-open>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+        전문 프로필 자세히 보기 (13p)
+      </button>
+    </article>
 
     <div class="hgrid">
       <div class="hcol">
@@ -1442,6 +1641,89 @@
     교육 의뢰하기
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
   </a>
+</div>
+
+<!-- 전문 프로필 13p 슬라이드 뷰어 (모달) -->
+<div class="pv" id="profileViewer" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+  <div class="pv-bar">
+    <div class="pv-title">
+      <p class="pv-k">Profile · 13p</p>
+      <h2 id="pvTitle">[고아라 작가] 전문 프로필</h2>
+    </div>
+    <p class="pv-count" aria-live="polite" aria-atomic="true"><b id="pvNow">1</b> / 13</p>
+    <button class="pv-btn pv-zoom" id="pvZoom" type="button" aria-pressed="false" aria-label="확대해서 보기" title="확대해서 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg>
+    </button>
+    <button class="pv-btn pv-x" id="pvClose" type="button" aria-label="전문 프로필 닫기" title="닫기 (Esc)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="pv-stage" id="pvStage">
+    <button class="pv-nav pv-prev" id="pvPrev" type="button" aria-label="이전 페이지" title="이전 페이지 (←)" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="pv-frame" id="pvFrame">
+      <figure class="pv-slide" data-page="1">
+        <img src="img/profile-01.webp" alt="[고아라 작가] 전문 프로필 1페이지 (전체 13페이지)" width="1440" height="810" decoding="async">
+      </figure>
+      <figure class="pv-slide" data-page="2" hidden>
+        <img src="img/profile-02.webp" alt="[고아라 작가] 전문 프로필 2페이지 (전체 13페이지)" width="1440" height="810" loading="lazy" decoding="async">
+      </figure>
+      <figure class="pv-slide" data-page="3" hidden>
+        <img src="img/profile-03.webp" alt="[고아라 작가] 전문 프로필 3페이지 (전체 13페이지)" width="1440" height="810" loading="lazy" decoding="async">
+      </figure>
+      <figure class="pv-slide" data-page="4" hidden>
+        <img src="img/profile-04.webp" alt="[고아라 작가] 전문 프로필 4페이지 (전체 13페이지)" width="1440" height="810" loading="lazy" decoding="async">
+      </figure>
+      <figure class="pv-slide" data-page="5" hidden>
+        <img src="img/profile-05.webp" alt="[고아라 작가] 전문 프로필 5페이지 (전체 13페이지)" width="1440" height="810" loading="lazy" decoding="async">
+      </figure>
+      <figure class="pv-slide" data-page="6" hidden>
+        <img src="img/profile-06.webp" alt="[고아라 작가] 전문 프로필 6페이지 (전체 13페이지)" width="1440" height="810" loading="lazy" decoding="async">
+      </figure>
+      <figure class="pv-slide" data-page="7" hidden>
+        <img src="img/profile-07.webp" alt="[고아라 작가] 전문 프로필 7페이지 (전체 13페이지)" width="1440" height="810" loading="lazy" decoding="async">
+      </figure>
+      <figure class="pv-slide" data-page="8" hidden>
+        <img src="img/profile-08.webp" alt="[고아라 작가] 전문 프로필 8페이지 (전체 13페이지)" width="1440" height="810" loading="lazy" decoding="async">
+      </figure>
+      <figure class="pv-slide" data-page="9" hidden>
+        <img src="img/profile-09.webp" alt="[고아라 작가] 전문 프로필 9페이지 (전체 13페이지)" width="1440" height="810" loading="lazy" decoding="async">
+      </figure>
+      <figure class="pv-slide" data-page="10" hidden>
+        <img src="img/profile-10.webp" alt="[고아라 작가] 전문 프로필 10페이지 (전체 13페이지)" width="1440" height="810" loading="lazy" decoding="async">
+      </figure>
+      <figure class="pv-slide" data-page="11" hidden>
+        <img src="img/profile-11.webp" alt="[고아라 작가] 전문 프로필 11페이지 (전체 13페이지)" width="1440" height="810" loading="lazy" decoding="async">
+      </figure>
+      <figure class="pv-slide" data-page="12" hidden>
+        <img src="img/profile-12.webp" alt="[고아라 작가] 전문 프로필 12페이지 (전체 13페이지)" width="1440" height="810" loading="lazy" decoding="async">
+      </figure>
+      <figure class="pv-slide" data-page="13" hidden>
+        <img src="img/profile-13.webp" alt="[고아라 작가] 전문 프로필 13페이지 (전체 13페이지)" width="1440" height="810" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <button class="pv-nav pv-next" id="pvNext" type="button" aria-label="다음 페이지" title="다음 페이지 (→)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="pv-foot">
+    <div class="pv-thumbs" id="pvThumbs" role="group" aria-label="페이지 선택">
+      <button class="pv-thumb" type="button" aria-label="1페이지 보기" aria-current="true"><img src="img/profile-th-01.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">1</span></button>
+      <button class="pv-thumb" type="button" aria-label="2페이지 보기"><img src="img/profile-th-02.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">2</span></button>
+      <button class="pv-thumb" type="button" aria-label="3페이지 보기"><img src="img/profile-th-03.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">3</span></button>
+      <button class="pv-thumb" type="button" aria-label="4페이지 보기"><img src="img/profile-th-04.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">4</span></button>
+      <button class="pv-thumb" type="button" aria-label="5페이지 보기"><img src="img/profile-th-05.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">5</span></button>
+      <button class="pv-thumb" type="button" aria-label="6페이지 보기"><img src="img/profile-th-06.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">6</span></button>
+      <button class="pv-thumb" type="button" aria-label="7페이지 보기"><img src="img/profile-th-07.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">7</span></button>
+      <button class="pv-thumb" type="button" aria-label="8페이지 보기"><img src="img/profile-th-08.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">8</span></button>
+      <button class="pv-thumb" type="button" aria-label="9페이지 보기"><img src="img/profile-th-09.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">9</span></button>
+      <button class="pv-thumb" type="button" aria-label="10페이지 보기"><img src="img/profile-th-10.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">10</span></button>
+      <button class="pv-thumb" type="button" aria-label="11페이지 보기"><img src="img/profile-th-11.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">11</span></button>
+      <button class="pv-thumb" type="button" aria-label="12페이지 보기"><img src="img/profile-th-12.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">12</span></button>
+      <button class="pv-thumb" type="button" aria-label="13페이지 보기"><img src="img/profile-th-13.webp" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="n">13</span></button>
+    </div>
+  </div>
 </div>
 
 <noscript>
@@ -1989,6 +2271,131 @@
     try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
     flash(ok);
   });
+  // ── professional profile viewer (13p slide modal) ──
+  var pv = document.getElementById('profileViewer');
+  if (pv){
+    var pvSlides = Array.prototype.slice.call(pv.querySelectorAll('.pv-slide'));
+    var pvThumbs = Array.prototype.slice.call(pv.querySelectorAll('.pv-thumb'));
+    var pvNow = document.getElementById('pvNow');
+    var pvPrevBtn = document.getElementById('pvPrev');
+    var pvNextBtn = document.getElementById('pvNext');
+    var pvCloseBtn = document.getElementById('pvClose');
+    var pvZoomBtn = document.getElementById('pvZoom');
+    var pvFrameEl = document.getElementById('pvFrame');
+    var pvStageEl = document.getElementById('pvStage');
+    var pvIdx = 0, pvLastFocus = null, pvTouch = null;
+    var PV_TOTAL = pvSlides.length;
+
+    function pvPreload(k){
+      if (k < 0 || k >= PV_TOTAL) return;
+      var im = pvSlides[k].querySelector('img');
+      if (im && im.getAttribute('loading') === 'lazy') im.setAttribute('loading', 'eager');
+    }
+    function pvShow(i){
+      if (i < 0) i = 0;
+      if (i > PV_TOTAL - 1) i = PV_TOTAL - 1;
+      pvIdx = i;
+      pvSlides.forEach(function(sl, k){
+        if (k === i) sl.removeAttribute('hidden'); else sl.setAttribute('hidden', '');
+      });
+      pvThumbs.forEach(function(t, k){
+        if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+      });
+      if (pvNow) pvNow.textContent = String(i + 1);
+      pvPrevBtn.disabled = (i === 0);
+      pvNextBtn.disabled = (i === PV_TOTAL - 1);
+      pvPreload(i - 1); pvPreload(i + 1);
+      var th = pvThumbs[i];
+      if (th && th.scrollIntoView){
+        try { th.scrollIntoView({block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth'}); } catch(e){}
+      }
+      if (pvStageEl.classList.contains('is-zoomed')){
+        pvFrameEl.scrollLeft = 0; pvFrameEl.scrollTop = 0;
+      }
+    }
+    function pvSetZoom(on){
+      pvStageEl.classList.toggle('is-zoomed', on);
+      pvZoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      pvZoomBtn.setAttribute('aria-label', on ? '원래 크기로 보기' : '확대해서 보기');
+      pvZoomBtn.setAttribute('title', on ? '원래 크기로 보기' : '확대해서 보기');
+      if (on){
+        setTimeout(function(){
+          pvFrameEl.scrollLeft = Math.max(0, (pvFrameEl.scrollWidth - pvFrameEl.clientWidth) / 2);
+          pvFrameEl.scrollTop = Math.max(0, (pvFrameEl.scrollHeight - pvFrameEl.clientHeight) / 2);
+        }, 30);
+      }
+    }
+    function pvOpen(i){
+      pvLastFocus = document.activeElement;
+      pv.hidden = false;
+      document.documentElement.classList.add('pv-lock');
+      document.body.classList.add('pv-lock');
+      pvSetZoom(false);
+      pvShow(typeof i === 'number' ? i : 0);
+      pvPreload(0);
+      try { pvCloseBtn.focus({preventScroll: true}); } catch(e){ pvCloseBtn.focus(); }
+    }
+    function pvClose(){
+      if (pv.hidden) return;
+      pv.hidden = true;
+      document.documentElement.classList.remove('pv-lock');
+      document.body.classList.remove('pv-lock');
+      pvSetZoom(false);
+      if (pvLastFocus && pvLastFocus.focus){
+        try { pvLastFocus.focus({preventScroll: true}); } catch(e){ try { pvLastFocus.focus(); } catch(e2){} }
+      }
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-profile-open]'), function(b){
+      b.addEventListener('click', function(e){
+        e.preventDefault();
+        pvOpen(0);
+      });
+    });
+    pvCloseBtn.addEventListener('click', pvClose);
+    pvPrevBtn.addEventListener('click', function(){ pvShow(pvIdx - 1); });
+    pvNextBtn.addEventListener('click', function(){ pvShow(pvIdx + 1); });
+    pvZoomBtn.addEventListener('click', function(){ pvSetZoom(pvZoomBtn.getAttribute('aria-pressed') !== 'true'); });
+    pvThumbs.forEach(function(t, k){
+      t.addEventListener('click', function(){ pvShow(k); });
+    });
+
+    // swipe (좌우로 넘기기) — 확대 모드에서는 스크롤을 위해 끈다
+    pvFrameEl.addEventListener('touchstart', function(e){
+      if (pvStageEl.classList.contains('is-zoomed') || e.touches.length !== 1){ pvTouch = null; return; }
+      pvTouch = {x: e.touches[0].clientX, y: e.touches[0].clientY};
+    }, {passive: true});
+    pvFrameEl.addEventListener('touchend', function(e){
+      if (!pvTouch || !e.changedTouches || !e.changedTouches.length){ pvTouch = null; return; }
+      var dx = e.changedTouches[0].clientX - pvTouch.x;
+      var dy = e.changedTouches[0].clientY - pvTouch.y;
+      pvTouch = null;
+      if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      if (dx < 0) pvShow(pvIdx + 1); else pvShow(pvIdx - 1);
+    }, {passive: true});
+
+    // keyboard: Esc 닫기 · ←/→ 이동 · Home/End · Tab 가두기
+    document.addEventListener('keydown', function(e){
+      if (pv.hidden) return;
+      var k = e.key;
+      if (k === 'Escape'){ e.preventDefault(); pvClose(); return; }
+      if (k === 'ArrowLeft'){ e.preventDefault(); pvShow(pvIdx - 1); return; }
+      if (k === 'ArrowRight'){ e.preventDefault(); pvShow(pvIdx + 1); return; }
+      if (k === 'Home'){ e.preventDefault(); pvShow(0); return; }
+      if (k === 'End'){ e.preventDefault(); pvShow(PV_TOTAL - 1); return; }
+      if (k === 'Tab'){
+        var f = Array.prototype.filter.call(
+          pv.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'),
+          function(el){ return el.offsetParent !== null; }
+        );
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+        else if (!pv.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+      }
+    });
+  }
 })();
 </script>
 </body>
