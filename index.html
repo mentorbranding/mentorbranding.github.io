@@ -60,11 +60,15 @@
 
   /* ── profile card ───────────────────────────────────── */
   .hero{padding:clamp(16px,3.8vw,30px) 0 0}
+  /* 히어로 카드 — 교육 의뢰 섹션(.request)과 같은 진한 네이비 그라데이션 + 상단 골드 라인 */
   .profile{
-    background:var(--card);
-    border:1px solid var(--line);
+    position:relative;overflow:hidden;
+    background:linear-gradient(165deg,#1B304E 0%,#13233A 52%,#0F1D31 100%);
+    border:1px solid #0B182A;
     border-radius:var(--r);
     padding:clamp(18px,4.2vw,30px);
+    color:#E2E8F0;
+    box-shadow:0 24px 48px -26px rgba(15,23,42,.55);
     display:grid;
     grid-template-columns:minmax(0,1fr) clamp(104px,28.5vw,132px);
     grid-template-areas:
@@ -84,14 +88,22 @@
   .note{grid-area:note}
 
   /* 팔짱 낀 프로필 — 원형 틀 없이 카드 오른쪽에. 투명 배경 컷아웃 원본을 잘라내지 않고 그대로 얹고,
-     아래쪽(팔 잘린 끝)만 아주 살짝 페이드시켜 카드 흰 바탕에 자연스럽게 스며들게 한다. */
+     아래쪽(팔 잘린 끝)은 원본 알파 페이드로 진한 배경에 자연스럽게 스며든다.
+     어두운 배경에서 머리카락 경계가 묻히지 않도록 뒤에 은은한 골드빛 후광을 둔다. */
   .portrait{
-    grid-area:photo;margin:0;padding:0;
+    grid-area:photo;margin:0;padding:0;position:relative;
     width:100%;max-width:126px;
     justify-self:end;align-self:center;
   }
+  .portrait::before{
+    content:"";position:absolute;z-index:0;pointer-events:none;
+    left:-18%;right:-18%;top:-10%;bottom:6%;
+    background:radial-gradient(58% 52% at 50% 42%,rgba(250,204,21,.12) 0%,rgba(250,204,21,0) 72%);
+  }
   .portrait img{
+    position:relative;z-index:1;
     width:100%;height:auto;
+    filter:drop-shadow(0 14px 20px rgba(3,8,20,.45));
   }
 
   .who{min-width:0;align-self:end}
@@ -178,6 +190,39 @@
     .quick{grid-template-columns:1fr 1fr;gap:10px;max-width:430px;margin-top:2px}
     .note{padding-top:15px;margin-top:6px}
   }
+
+  /* ── hero: 진한 네이비 배경 위 가독성·대비 보정 (교육 의뢰 섹션과 통일) ── */
+  .profile::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,var(--gold-lite),var(--gold));
+  }
+  .hero .eyebrow{color:var(--gold-lite)}
+  .hero .eyebrow i{background:var(--gold-lite)}
+  .hero .name{color:#fff}
+  .hero .name .tag-role{
+    color:var(--gold-lite);background:rgba(250,204,21,.12);
+    border-color:rgba(250,204,21,.45);
+  }
+  .hero .role{color:#CBD5E1}
+  .hero .role b{color:#fff}
+  .hero .role-sub{color:#C7D2E0}
+  .hero .keys li{color:#E2E8F0;border-left-color:rgba(250,204,21,.6)}
+  .hero .quick .btn-primary{background:var(--gold-lite);border-color:var(--gold-lite);color:#1C1917}
+  .hero .quick .btn-primary:hover{background:var(--gold);border-color:var(--gold)}
+  .hero .quick .btn-line{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);color:#F1F5F9}
+  .hero .quick .btn-line:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.62)}
+  .hero .quick .btn-primary:focus-visible,
+  .hero .quick .btn-line:focus-visible,
+  .hero .quick .btn-profile:focus-visible{outline:2px solid var(--gold-lite);outline-offset:2px}
+  .hero .quick .btn-profile{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);color:#F1F5F9}
+  .hero .quick .btn-profile:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.62)}
+  .hero .btn-profile .pv-badge{
+    color:var(--gold-lite);background:rgba(250,204,21,.12);
+    border-color:rgba(250,204,21,.45);
+  }
+  .hero .note{border-top-color:rgba(255,255,255,.14);color:#A9B8CB}
+  .hero .note b{color:#fff}
+  .hero .note .spark{background:var(--gold-lite);color:#1C1917}
 
   /* ── tab bar ────────────────────────────────────────── */
   .tabbar{
